@@ -1,0 +1,12 @@
+{
+  "title": "Snake",
+  "score": "Score: {{score}}",
+  "highestScore": "Highest Score: {{score}}",
+  "instructions": "Use arrow keys or the buttons to steer. Eat the food to grow — don't hit the walls or yourself!",
+  "newGame": "New Game",
+  "moveUp": "Up",
+  "moveDown": "Down",
+  "moveLeft": "Left",
+  "moveRight": "Right",
+  "gameOverMessage": "Game over! Final score: {{score}}"
+}

@@ -1,70 +1,81 @@
-# Getting Started with Create React App
+# Game Console
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small browser-based "game console" — a gallery of mini-games sharing one Vite + React + TypeScript app, with routing, i18n (English/Ukrainian), and a Mantine UI shell (header, footer, light/dark theme).
 
-## Available Scripts
+## Tech stack
 
-In the project directory, you can run:
+- [Vite](https://vitejs.dev/) + React 19 + TypeScript
+- [React Router](https://reactrouter.com/) — `/:lng` (gallery) and `/:lng/:gameId` (a game)
+- [Mantine](https://mantine.dev/) — UI components and theming
+- [react-i18next](https://react.i18next.com/) — English and Ukrainian translations
+- [Vitest](https://vitest.dev/) + Testing Library
+- ESLint (flat config) + Prettier
 
-### `npm start`
+## Getting started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+npm run dev
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Open the printed local URL — it redirects to `/en`.
 
-### `npm test`
+## Scripts
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Script            | Description                                   |
+| ----------------- | ---------------------------------------------- |
+| `npm run dev`      | Start the Vite dev server                      |
+| `npm run build`    | Typecheck, then build for production           |
+| `npm run preview`  | Preview the production build locally           |
+| `npm test`         | Run the Vitest test suite                       |
+| `npm run lint`     | Run ESLint                                      |
+| `npm run format`   | Format the codebase with Prettier               |
+| `npm run update`   | Interactively check for outdated dependencies   |
 
-### `npm run build`
+## Project structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+  App.tsx              # route tree (:lng gallery + :lng/:gameId game page)
+  index.tsx             # entry point: MantineProvider, I18nextProvider, BrowserRouter, ErrorBoundary
+  i18n.ts                # builds i18next resources from `common` + each game's own translations
+  routes/
+    LanguageLayout.tsx   # validates/guards the :lng param, renders AppLayout
+    GalleryPage.tsx       # lists all registered games
+    GamePage.tsx           # resolves :gameId, wraps the game in its own ErrorBoundary
+  layout/
+    AppLayout, Header, Footer, LanguageSwitcher, ThemeSwitcher  # each in its own folder
+  components/
+    ErrorBoundary/         # app-level and per-game crash fallback
+  games/
+    <game-id>/              # one folder per game — see each game's own README.md
+  settings/                 # constants (per game, languages, theme, the games registry)
+  types/                    # shared TypeScript types (per game, plus GameDefinition)
+  locales/en, locales/uk     # the `common` namespace (header/footer/gallery/errors)
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Games
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Game | Route | Details |
+| ---- | ----- | ------- |
+| Ten Matcher | `/en/ten-matcher` | [src/games/ten-matcher/README.md](src/games/ten-matcher/README.md) |
+| 2048 | `/en/2048` | [src/games/2048/README.md](src/games/2048/README.md) |
+| Snake | `/en/snake` | [src/games/snake/README.md](src/games/snake/README.md) |
+| Pac-Man | `/en/pacman` | [src/games/pacman/README.md](src/games/pacman/README.md) |
+| Stack Attack | `/en/stack-attack` | [src/games/stack-attack/README.md](src/games/stack-attack/README.md) |
 
-### `npm run eject`
+## Adding a new game
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Create `src/games/<game-id>/` with the game component, `locales/en.json` + `locales/uk.json`, and an `index.ts` exporting a `GameDefinition` (`{ id, component, translations }`).
+2. If the game needs constants, add `src/settings/<game-id>.ts`; if it needs types, add `src/types/<game-id>.ts` and re-export them from `src/types/index.ts`.
+3. Register the game in `src/settings/games.ts` — the gallery and i18n resources pick it up automatically.
+4. Route through `useTranslation('<game-id>')` for every string in the game — no hardcoded text, so both languages stay in sync.
+5. Add a `README.md` in the game's folder (see the existing games for the expected shape) and add a row to the table above.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Internationalization
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Each game owns its own i18n namespace (its `id`), loaded from `locales/en.json` / `locales/uk.json` inside the game's folder. Shared chrome (header, footer, gallery, error fallback) lives in the `common` namespace under `src/locales/`. `src/i18n.ts` merges all of this into i18next's resources at startup — no per-game wiring needed beyond registering the game.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Error handling
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+`src/components/ErrorBoundary` wraps the whole app (recoverable via "Try Again" or a full page reload) and, separately, each individual game (recoverable via "Try Again" or "Back to Games") — a crash in one game never takes down the gallery or the other games.

@@ -1,0 +1,28 @@
+{
+  "appTitle": "Game Console",
+  "gallery": {
+    "title": "Choose a game",
+    "play": "Play"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "Auto"
+  },
+  "footer": {
+    "text": "© {{year}} Game Console"
+  },
+  "backToGallery": "Back to games",
+  "error": {
+    "title": "Something went wrong",
+    "appDescription": "The app hit an unexpected error. You can try again, or reload the page if that doesn't help.",
+    "gameDescription": "This game hit an unexpected error. You can try again, or head back to the gallery.",
+    "retry": "Try Again",
+    "reload": "Reload Page",
+    "backToGallery": "Back to Games"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "2048",
+  "score": "Score: {{score}}",
+  "highestScore": "Highest Score: {{score}}",
+  "instructions": "Use arrow keys or the buttons to slide tiles. Combine tiles with the same number to reach 2048!",
+  "newGame": "New Game",
+  "moveUp": "Up",
+  "moveDown": "Down",
+  "moveLeft": "Left",
+  "moveRight": "Right",
+  "winMessage": "You reached 2048! You win!",
+  "gameOverMessage": "No more moves left. Game over!"
+}

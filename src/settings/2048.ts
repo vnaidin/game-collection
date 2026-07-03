@@ -1,0 +1,4 @@
+export const GAME_2048_GRID_SIZE = 4;
+export const GAME_2048_WINNING_TILE = 2048;
+export const GAME_2048_NEW_TILE_FOUR_PROBABILITY = 0.1;
+export const GAME_2048_HIGHEST_SCORE_STORAGE_KEY = '2048:highestScore';

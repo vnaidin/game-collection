@@ -1,0 +1,30 @@
+{
+  "title": "Stack Attack",
+  "selectWorkerTitle": "Choose your worker",
+  "score": "Score: {{score}}",
+  "highestScore": "Highest Score: {{score}}",
+  "lives": "Lives: {{count}}",
+  "level": "Level: {{level}}",
+  "instructions": "Cranes lower crates down the ramp in the corner — a flash marks the next drop column. Walk with Left/Right, jump with Up. Walking into a single crate climbs it; if there's room behind it, you push it instead. Fill a row wall-to-wall to clear it. Don't get crushed or boxed in — and it gets faster the longer you survive!",
+  "moveLeft": "Left",
+  "moveRight": "Right",
+  "jump": "Jump",
+  "newGame": "New Game",
+  "changeWorker": "Change Worker",
+  "gameOverMessage": "Game over! Final score: {{score}}",
+  "gameOverGridFullMessage": "The warehouse is full! Final score: {{score}}",
+  "workers": {
+    "runner": {
+      "name": "Runner",
+      "description": "Sprints side to side — hold a direction to keep moving instead of pressing every step."
+    },
+    "reacher": {
+      "name": "Reacher",
+      "description": "Can climb all the way to the top of a two-crate stack, not just a single one."
+    },
+    "carrier": {
+      "name": "Carrier",
+      "description": "Strong enough to shove a two-crate stack sideways in one push."
+    }
+  }
+}

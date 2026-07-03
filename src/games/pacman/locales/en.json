@@ -1,0 +1,13 @@
+{
+  "title": "Pac-Man",
+  "score": "Score: {{score}}",
+  "highestScore": "Highest Score: {{score}}",
+  "instructions": "Use arrow keys or the buttons to move. Eat all the dots while avoiding the ghosts!",
+  "newGame": "New Game",
+  "moveUp": "Up",
+  "moveDown": "Down",
+  "moveLeft": "Left",
+  "moveRight": "Right",
+  "winMessage": "You cleared the maze! You win!",
+  "gameOverMessage": "A ghost caught you! Game over."
+}

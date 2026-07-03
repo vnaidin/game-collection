@@ -1,0 +1,26 @@
+{
+  "title": "Ten Matcher",
+  "score": "Score: {{score}}",
+  "highestScore": "Highest Score: {{score}}",
+  "remainingHelp": "Remaining HELP: {{count}}",
+  "addRow": "Add Row",
+  "help": "Help",
+  "rowsLeftToAdd": "Rows Left to Add: {{count}}",
+  "winMessage": "Congratulations! You've won the game!",
+  "gameOverMessage": "You've run out of help clicks! Game over.",
+  "gameRulesTitle": "Game Rules",
+  "rules": [
+    {
+      "title": "Rule 1",
+      "description": "Match numbers that are the same or sum up to 10."
+    },
+    {
+      "title": "Rule 2",
+      "description": "Click on two adjacent numbers to match them."
+    },
+    {
+      "title": "Rule 3",
+      "description": "If you can't find a match, use the Help button to reveal a possible match."
+    }
+  ]
+}

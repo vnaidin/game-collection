@@ -1,6 +1,7 @@
 import { Button, Card, SimpleGrid, Stack, Title } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
+import PageMeta from '@/components/PageMeta';
 import { GAMES } from '@/settings/games';
 
 const GalleryPage = () => {
@@ -9,6 +10,10 @@ const GalleryPage = () => {
 
   return (
     <Stack align="center" gap="lg" py="xl">
+      <PageMeta
+        title={`${t('gallery.title')} — ${t('appTitle')}`}
+        description={t('meta.description')}
+      />
       <Title order={1}>{t('gallery.title')}</Title>
       <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }}>
         {GAMES.map((game) => (

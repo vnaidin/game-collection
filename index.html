@@ -5,10 +5,19 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Ten Matcher" />
+    <!--
+      No static <meta name="description"> here on purpose: every route renders its own
+      via src/components/PageMeta (React 19's built-in <title>/<meta> hoisting). React only
+      dedupes against tags it rendered itself, not ones already in this file, so a static
+      description here would end up duplicated instead of replaced.
+    -->
     <link rel="apple-touch-icon" href="/logo192.png" />
     <link rel="manifest" href="/manifest.json" />
-    <title>Ten Matcher</title>
+    <!--
+      No static <title> here either, for the same reason as the description above — every
+      route sets its own via PageMeta, and React won't remove/replace a tag it didn't render,
+      so a static one here would linger as a permanent duplicate once React mounts.
+    -->
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

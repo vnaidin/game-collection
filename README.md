@@ -23,14 +23,14 @@ Open the printed local URL — it redirects to `/en`.
 ## Scripts
 
 | Script            | Description                                   |
-| ----------------- | ---------------------------------------------- |
-| `npm run dev`      | Start the Vite dev server                      |
-| `npm run build`    | Typecheck, then build for production           |
-| `npm run preview`  | Preview the production build locally           |
-| `npm test`         | Run the Vitest test suite                       |
-| `npm run lint`     | Run ESLint                                      |
-| `npm run format`   | Format the codebase with Prettier               |
-| `npm run update`   | Interactively check for outdated dependencies   |
+| ----------------- | --------------------------------------------- |
+| `npm run dev`     | Start the Vite dev server                     |
+| `npm run build`   | Typecheck, then build for production          |
+| `npm run preview` | Preview the production build locally          |
+| `npm test`        | Run the Vitest test suite                     |
+| `npm run lint`    | Run ESLint                                    |
+| `npm run format`  | Format the codebase with Prettier             |
+| `npm run update`  | Interactively check for outdated dependencies |
 
 ## Project structure
 
@@ -56,12 +56,12 @@ src/
 
 ## Games
 
-| Game | Route | Details |
-| ---- | ----- | ------- |
-| Ten Matcher | `/en/ten-matcher` | [src/games/ten-matcher/README.md](src/games/ten-matcher/README.md) |
-| 2048 | `/en/2048` | [src/games/2048/README.md](src/games/2048/README.md) |
-| Snake | `/en/snake` | [src/games/snake/README.md](src/games/snake/README.md) |
-| Pac-Man | `/en/pacman` | [src/games/pacman/README.md](src/games/pacman/README.md) |
+| Game         | Route              | Details                                                              |
+| ------------ | ------------------ | -------------------------------------------------------------------- |
+| Ten Matcher  | `/en/ten-matcher`  | [src/games/ten-matcher/README.md](src/games/ten-matcher/README.md)   |
+| 2048         | `/en/2048`         | [src/games/2048/README.md](src/games/2048/README.md)                 |
+| Snake        | `/en/snake`        | [src/games/snake/README.md](src/games/snake/README.md)               |
+| Pac-Man      | `/en/pacman`       | [src/games/pacman/README.md](src/games/pacman/README.md)             |
 | Stack Attack | `/en/stack-attack` | [src/games/stack-attack/README.md](src/games/stack-attack/README.md) |
 
 ## Adding a new game
@@ -76,6 +76,20 @@ src/
 
 Each game owns its own i18n namespace (its `id`), loaded from `locales/en.json` / `locales/uk.json` inside the game's folder. Shared chrome (header, footer, gallery, error fallback) lives in the `common` namespace under `src/locales/`. `src/i18n.ts` merges all of this into i18next's resources at startup — no per-game wiring needed beyond registering the game.
 
+## SEO / document metadata
+
+Each route sets its own `<title>` and `<meta name="description">` via `src/components/PageMeta`, built on React 19's native support for hoisting `<title>`/`<meta>`/`<link>` tags rendered anywhere in the tree up into `<head>` — no `react-helmet` needed. `index.html` intentionally has no static `<title>`/description: React only dedupes tags it rendered itself, so a static one there would end up duplicated instead of replaced once the app mounts. Exactly one `PageMeta` should be rendered per route (currently `GalleryPage` and `GamePage`) — rendering more than one at once (e.g. one in a shared layout and another in the page) doesn't reliably resolve to "the most specific one wins" for `<meta>` tags the way it does for `<title>`.
+
 ## Error handling
 
 `src/components/ErrorBoundary` wraps the whole app (recoverable via "Try Again" or a full page reload) and, separately, each individual game (recoverable via "Try Again" or "Back to Games") — a crash in one game never takes down the gallery or the other games.
+
+## Deployment
+
+Pushes to `main` build and deploy automatically to GitHub Pages via `.github/workflows/deploy.yml` (lint → test → build → deploy, using GitHub's official Pages actions — Pages is configured to deploy from this workflow, not from a branch).
+
+The app is served as a project site at `https://vnaidin.github.io/game-collection/`, so:
+
+- `vite.config.ts` sets `base: '/game-collection/'` for production builds only (the dev server still runs at `/`).
+- `BrowserRouter` is given `basename={import.meta.env.BASE_URL}` in `src/index.tsx` so client-side routes resolve under that same subpath.
+- Since GitHub Pages has no server-side rewrites, the build step copies `dist/index.html` to `dist/404.html` so a direct visit or refresh on a deep route (e.g. `/game-collection/en/snake`) still serves the app instead of a bare 404 page.

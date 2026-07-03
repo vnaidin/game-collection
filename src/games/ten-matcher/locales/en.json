@@ -1,5 +1,8 @@
 {
   "title": "Ten Matcher",
+  "meta": {
+    "description": "Play Ten Matcher: click adjacent number tiles that match or sum to 10 to clear the board."
+  },
   "score": "Score: {{score}}",
   "highestScore": "Highest Score: {{score}}",
   "remainingHelp": "Remaining HELP: {{count}}",

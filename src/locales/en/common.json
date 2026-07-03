@@ -1,5 +1,8 @@
 {
   "appTitle": "Game Console",
+  "meta": {
+    "description": "Play free browser games — Ten Matcher, 2048, Snake, Pac-Man, and Stack Attack — in English or Ukrainian, right in your browser."
+  },
   "gallery": {
     "title": "Choose a game",
     "play": "Play"

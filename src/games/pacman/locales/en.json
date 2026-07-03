@@ -1,5 +1,8 @@
 {
   "title": "Pac-Man",
+  "meta": {
+    "description": "Play Pac-Man: eat every dot in the maze while avoiding the ghosts."
+  },
   "score": "Score: {{score}}",
   "highestScore": "Highest Score: {{score}}",
   "instructions": "Use arrow keys or the buttons to move. Eat all the dots while avoiding the ghosts!",

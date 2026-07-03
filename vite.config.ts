@@ -6,7 +6,10 @@ import { defineConfig } from 'vite';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig({
+// Deployed as a GitHub Pages project site (vnaidin/game-collection), served under
+// /game-collection/ rather than the domain root. Keep the dev server at "/" though.
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/game-collection/' : '/',
   plugins: [react()],
   resolve: {
     alias: {
@@ -18,4 +21,4 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',
   },
-});
+}));

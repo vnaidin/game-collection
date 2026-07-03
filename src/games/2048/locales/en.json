@@ -1,5 +1,8 @@
 {
   "title": "2048",
+  "meta": {
+    "description": "Play 2048: slide and merge matching tiles to reach the 2048 tile."
+  },
   "score": "Score: {{score}}",
   "highestScore": "Highest Score: {{score}}",
   "instructions": "Use arrow keys or the buttons to slide tiles. Combine tiles with the same number to reach 2048!",

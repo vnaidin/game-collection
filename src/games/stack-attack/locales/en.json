@@ -1,5 +1,8 @@
 {
   "title": "Stack Attack",
+  "meta": {
+    "description": "Play Stack Attack: catch falling crates in a warehouse, push and climb them, and clear full rows for points."
+  },
   "selectWorkerTitle": "Choose your worker",
   "score": "Score: {{score}}",
   "highestScore": "Highest Score: {{score}}",

@@ -15,7 +15,7 @@ root.render(
   <React.StrictMode>
     <MantineProvider theme={theme} defaultColorScheme="auto">
       <I18nextProvider i18n={i18n}>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <ErrorBoundary variant="app">
             <App />
           </ErrorBoundary>

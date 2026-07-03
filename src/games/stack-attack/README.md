@@ -22,11 +22,11 @@ A grid-based warehouse platformer: a crane drops crates down a ramp into a wareh
 
 Pick one before starting — each has a different movement/ability trade-off (`STACK_ATTACK_WORKERS` in `src/settings/stack-attack.ts`):
 
-| Worker | Trait |
-| ------ | ----- |
-| Runner | Can hold a direction key to keep moving, instead of pressing every step |
+| Worker  | Trait                                                                        |
+| ------- | ---------------------------------------------------------------------------- |
+| Runner  | Can hold a direction key to keep moving, instead of pressing every step      |
 | Reacher | Can climb all the way to the top of a two-crate stack, not just a single one |
-| Carrier | Strong enough to push a two-crate stack sideways in one push |
+| Carrier | Strong enough to push a two-crate stack sideways in one push                 |
 
 ## Controls
 
@@ -36,7 +36,7 @@ Pick one before starting — each has a different movement/ability trade-off (`S
 
 ## Rendering notes
 
-Game *logic* runs on a fixed tick (gravity, spawning, row clears — see the `runTick` loop). *Rendering* is decoupled from it: every crate and the player have a scheduled tween (`{fromRow, fromCol, toRow, toCol, startedAt, durationMs}`) that a `requestAnimationFrame` loop evaluates each frame, so motion stays continuous across the whole tick interval instead of snapping. Tick-driven moves (gravity) tween over the current tick's duration; player-initiated moves (walk/push/climb/jump) tween over a short fixed `STACK_ATTACK_INPUT_MOVE_DURATION_MS` (130ms) for a snappy feel; teleport-like events (respawn, row-clear reshuffle) snap instantly rather than sliding through a multi-cell jump.
+Game _logic_ runs on a fixed tick (gravity, spawning, row clears — see the `runTick` loop). _Rendering_ is decoupled from it: every crate and the player have a scheduled tween (`{fromRow, fromCol, toRow, toCol, startedAt, durationMs}`) that a `requestAnimationFrame` loop evaluates each frame, so motion stays continuous across the whole tick interval instead of snapping. Tick-driven moves (gravity) tween over the current tick's duration; player-initiated moves (walk/push/climb/jump) tween over a short fixed `STACK_ATTACK_INPUT_MOVE_DURATION_MS` (130ms) for a snappy feel; teleport-like events (respawn, row-clear reshuffle) snap instantly rather than sliding through a multi-cell jump.
 
 ## Files
 

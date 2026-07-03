@@ -1,6 +1,7 @@
 {
-  "name": "ten-matcher",
-  "version": "0.1.0",
+  "name": "game-console",
+  "version": "1.0.0",
+  "description": "A browser-based game console: a gallery of mini-games (Ten Matcher, 2048, Snake, Pac-Man, Stack Attack) sharing one Vite + React + TypeScript app, with routing, i18n, and a Mantine UI shell.",
   "private": true,
   "type": "module",
   "dependencies": {

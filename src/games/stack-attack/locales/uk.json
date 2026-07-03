@@ -1,5 +1,8 @@
 {
   "title": "Stack Attack",
+  "meta": {
+    "description": "Грайте у Stack Attack: ловіть ящики, що падають на склад, штовхайте та залазьте на них, і очищайте повні ряди заради очок."
+  },
   "selectWorkerTitle": "Оберіть свого робітника",
   "score": "Рахунок: {{score}}",
   "highestScore": "Найкращий результат: {{score}}",
